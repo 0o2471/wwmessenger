@@ -1,0 +1,545 @@
+.sidebar {
+  font-family: "Inter", sans-serif;
+  display: flex;
+  width: 320px;
+  height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid #e5e7eb;
+  background: #f9fcff;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  outline: 0;
+}
+
+.sidebar-header {
+  flex-shrink: 0;
+  padding: 12px 16px 10px;
+}
+
+.sidebar-search {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  background: #ffffff;
+  outline: none;
+}
+
+.sidebar-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  background-color: #9ca3af;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-search::-webkit-search-cancel-button:hover {
+  background-color: #2563eb;
+}
+
+.cancel-button {
+  background-color: #62bbff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background-color: #55b5ff;
+}
+
+.folder-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.folder-create-button,
+.folder-select {
+  height: 40px;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.folder-create-button {
+  position: relative;
+  display: grid;
+  width: 40px;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+.folder-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 150ms;
+}
+
+.folder-create-button:hover .folder-tooltip {
+  opacity: 1;
+}
+
+.folder-select-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.folder-select {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 0 12px;
+  overflow: hidden;
+  color: #1f2937;
+  text-align: left;
+}
+
+.folder-select:hover::before {
+  clip-path: circle(150% at 50% 50%);
+}
+
+.folder-dropdown {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.folder-dropdown--opening {
+  animation: menu-open 220ms ease-out both;
+}
+
+.folder-dropdown--closing {
+  animation: menu-close 220ms ease-in both;
+  pointer-events: none;
+}
+
+.folder-option {
+  --fill-x: 50%;
+  --fill-y: 50%;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-option::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #f3f4f6;
+  clip-path: circle(0 at var(--fill-x) var(--fill-y));
+  transition: 220ms ease-out;
+}
+
+.folder-option:hover::before {
+  clip-path: circle(150% at var(--fill-x) var(--fill-y));
+}
+
+.folder-option--active {
+  background: #e8f1ff;
+}
+
+.folder-option--animating::before {
+  animation: folder-fill 220ms ease-out both;
+}
+
+@keyframes folder-fill {
+  to {
+    background: #e8f1ff;
+    clip-path: circle(150% at var(--fill-x) var(--fill-y));
+  }
+}
+
+.create-folder-popup {
+  position: absolute;
+  z-index: 30;
+  top: 108px;
+  left: 16px;
+  box-sizing: border-box;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.create-folder-popup--opening {
+  animation: menu-open 220ms ease-out both;
+}
+
+.create-folder-popup--closing {
+  animation: menu-close 220ms ease-in both;
+  pointer-events: none;
+}
+
+.folder-name-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #dfe4ea;
+  border-radius: 7px;
+  outline: none;
+}
+
+.folder-create-submit {
+  width: 100%;
+  height: 36px;
+  margin-top: 8px;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.conversation-list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  padding: 4px 8px;
+}
+
+.conversation {
+  --fill-x: 50%;
+  --fill-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #f3f4f6;
+  clip-path: circle(0 at var(--fill-x) var(--fill-y));
+  pointer-events: none;
+  transition: 220ms ease-out;
+}
+
+.conversation:hover::before {
+  clip-path: circle(150% at var(--fill-x) var(--fill-y));
+}
+
+.conversation--active::before {
+  background: #e8f1ff;
+  clip-path: circle(150% at var(--fill-x) var(--fill-y));
+}
+
+.conversation--animating::before {
+  animation: conversation-fill 420ms ease-out both;
+}
+
+@keyframes conversation-fill {
+  to {
+    background: #e8f1ff;
+    clip-path: circle(150% at var(--fill-x) var(--fill-y));
+  }
+}
+
+.conversation-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.conversation-details {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.conversation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conversation-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-meta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.conversation-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conversation-status {
+  min-width: 16px;
+  text-align: center;
+}
+
+.conversation-status--read {
+  color: #6bd553;
+  letter-spacing: -8px;
+  margin-right: 4px;
+}
+
+.conversation-status--sent-unread {
+  margin-right: -2px;
+  color: #9ca3af;
+}
+
+.conversation-status--unread-count {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #9a9ab0;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.conversation-preview {
+  overflow: hidden;
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-preview--typing {
+  color: #2563eb;
+  font-style: italic;
+}
+
+.profile-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  flex-shrink: 0;
+  padding: 14px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fcff;
+}
+
+.profile-avatar-button {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6px 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-name {
+  font-size: 18px;
+}
+
+.profile-uid {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-menu,
+.uid-menu {
+  position: fixed;
+  z-index: 50;
+  width: 190px;
+  padding: 6px;
+  border: 1px solid #dfe4ea;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  transform: translateY(-50%);
+}
+
+.uid-menu {
+  width: max-content;
+  min-width: 0;
+}
+
+.profile-menu--opening,
+.uid-menu--opening {
+  animation: menu-open 220ms ease-out both;
+}
+
+.profile-menu--closing,
+.uid-menu--closing {
+  animation: menu-close 220ms ease-in both;
+  pointer-events: none;
+}
+
+.profile-menu-item,
+.uid-copy {
+  --fill-x: 50%;
+  --fill-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-menu-item::before,
+.uid-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #f3f4f6;
+  clip-path: circle(0 at var(--fill-x) var(--fill-y));
+  transition: 220ms ease-out;
+}
+
+.profile-menu-item:hover::before,
+.uid-copy:hover::before {
+  clip-path: circle(150% at var(--fill-x) var(--fill-y));
+}
+
+.uid-copy {
+  --fill-x: 50%;
+  --fill-y: 50%;
+}
+
+.uid-copy--animating {
+  animation: uid-copy-fill 420ms ease-out both;
+}
+
+@keyframes uid-copy-fill {
+  from {
+    background: #f3f4f6;
+  }
+  to {
+    background: #e8f1ff;
+  }
+}
+
+@keyframes menu-open {
+  from {
+    clip-path: circle(0 at 0 50%);
+    opacity: 0;
+  }
+  to {
+    clip-path: circle(150% at 0 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes menu-close {
+  from {
+    clip-path: circle(150% at 0 50%);
+    opacity: 1;
+  }
+  to {
+    clip-path: circle(0 at 0 50%);
+    opacity: 0;
+  }
+}

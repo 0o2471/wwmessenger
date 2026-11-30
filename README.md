@@ -1,6 +1,6 @@
-# wwmessenger
+# wmessenger
 
-Frontend-first messenger project scaffold. Application behavior is intentionally unimplemented.
+Frontend-first messenger project scaffold.
 
 ## Structure
 
@@ -34,5 +34,4 @@ Backend, from the project root:
 ```sh
 cargo run
 cargo test
-```# wwmessenger
-# wwmessenger
+```

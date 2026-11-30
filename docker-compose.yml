@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: wmessenger
+      POSTGRES_USER: wmessenger
+      POSTGRES_PASSWORD: wmessenger
+    ports:
+      - "5432:5432"
